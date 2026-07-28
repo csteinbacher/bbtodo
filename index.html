@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Simple lists for everything you need to do" />
+    <title>My Lists</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="app-card" id="app-card">
+        <aside class="sidebar" id="sidebar" aria-label="Todo lists">
+          <header class="sidebar-header">
+            <div class="brand-mark" aria-hidden="true">✓</div>
+            <div class="brand-name">BBTodo</div>
+            <button class="panel-toggle hide-sidebar" id="hide-sidebar" type="button" aria-label="Hide lists" title="Hide lists">«</button>
+          </header>
+
+          <form class="new-list-form" id="new-list-form">
+            <label class="sr-only" for="new-list-name">New list name</label>
+            <input id="new-list-name" maxlength="40" placeholder="New list name" autocomplete="off" />
+            <button type="submit" aria-label="Add list">+</button>
+          </form>
+
+          <nav class="lists-nav" id="lists-nav" aria-label="Your lists"></nav>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <section class="todo-panel" aria-labelledby="selected-list-title">
+          <header class="panel-header">
+            <button class="panel-toggle open-sidebar" id="open-sidebar" type="button" aria-label="Show lists" title="Show lists">»</button>
+            <div>
+              <p class="eyebrow" id="list-eyebrow">MY LIST</p>
+              <h2 id="selected-list-title"></h2>
+              <p class="subtitle" id="list-summary"></p>
+            </div>
+            <div class="list-actions">
+              <button class="rename-current" id="rename-current" type="button">Rename</button>
+              <button class="share-current" id="share-current" type="button">Copy link</button>
+            </div>
+          </header>
+
+          <form class="add-form" id="add-form">
+            <label class="sr-only" for="new-todo">Add a new task</label>
+            <span class="add-icon" aria-hidden="true">+</span>
+            <input id="new-todo" placeholder="What needs to be done?" autocomplete="off" />
+            <button type="submit">Add task</button>
+          </form>
+
+          <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+          <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">✓</span>
+            <h3>All clear</h3>
+            <p>Nothing left in this view.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="rename-dialog">
+      <form method="dialog" id="rename-form">
+        <h3>Rename list</h3>
+        <p>Give this list a short, useful name.</p>
+        <label for="rename-input">List name</label>
+        <input id="rename-input" maxlength="40" autocomplete="off" />
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="cancel-rename">Cancel</button>
+          <button class="primary" value="save" type="submit">Save name</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delete-todo-dialog">
+      <form method="dialog" id="delete-todo-form">
+        <div class="danger-icon" aria-hidden="true">×</div>
+        <h3>Delete this task?</h3>
+        <p id="delete-todo-message"></p>
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="cancel-delete-todo">Cancel</button>
+          <button class="danger" value="delete" type="submit">Delete task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
