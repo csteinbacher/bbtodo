@@ -104,3 +104,61 @@ dialog label { display:block; margin-bottom:7px; font-size:12px; font-weight:700
   .todo-list { margin-top:24px; } .delete,.remove-list { opacity:1; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
+
+/* Minimal monochrome theme */
+:root { --ink:#111; --muted:#777; --line:#dedede; --paper:#fff; --accent:#111; --accent-soft:#f2f2f2; --sidebar:#fafafa; }
+body { background:#f1f1f1; color:#111; font-family:Inter,Arial,Helvetica,sans-serif; }
+.app-card { grid-template-columns:280px 1fr; border-color:#e1e1e1; border-radius:14px; box-shadow:0 12px 34px rgba(0,0,0,.06); }
+.app-card.sidebar-hidden { grid-template-columns:0 1fr; }
+.sidebar { padding:34px 20px 24px; background:#fafafa; border-right-color:#e5e5e5; }
+.brand-mark { width:34px; height:34px; flex-basis:34px; border-radius:6px; background:#111; font-size:16px; box-shadow:none; }
+.brand-name { font-family:Inter,Arial,sans-serif; font-size:20px; font-weight:750; }
+.panel-toggle { width:32px; height:32px; flex-basis:32px; border-color:#d8d8d8; border-radius:6px; background:#fff; color:#555; font-size:18px; }
+.panel-toggle:hover { border-color:#111; background:#f2f2f2; color:#111; }
+.new-list-form input { height:38px; padding:0 3px; border:0; border-bottom:1px solid #aaa; border-radius:0; background:transparent; font-size:13px; box-shadow:none; }
+.new-list-form input:focus { border-color:#111; box-shadow:none; }
+.new-list-form button { width:34px; height:34px; align-self:center; border-radius:6px; background:#111; font-size:19px; }
+.list-row { border-radius:7px; }
+.list-row.selected { background:#111; color:#fff; box-shadow:none; }
+.selected .list-dot { border-color:#fff; background:#fff; }
+.selected .list-count { background:#333; color:#fff; }
+.todo-panel { padding:48px 58px 30px; }
+h1,h2 { font-family:Inter,Arial,sans-serif; font-weight:750; }
+h2 { font-size:clamp(29px,5vw,38px); }
+.eyebrow { color:#777; }
+.rename-current,.share-current { border-color:#d8d8d8; border-radius:6px; background:#fff; color:#555; }
+.share-current { border-color:#111; background:#111; color:#fff; }
+.rename-current:hover,.share-current:hover { border-color:#111; }
+.add-form { min-height:46px; margin-top:38px; padding:0 0 5px; border:0; border-bottom:1px solid #999; border-radius:0; box-shadow:none; }
+.add-form:focus-within { border-color:#111; box-shadow:none; }
+.add-icon { display:none; }
+.add-form input { font-size:13px; }
+.add-form button { width:34px; height:34px; overflow:hidden; border-radius:6px; padding:0; background:#111; font-size:0; }
+.add-form button::after { content:'+'; font-size:20px; }
+.todo-list { margin-top:20px; border:0; }
+.todo-list li { min-height:52px; gap:11px; margin-bottom:9px; padding:0 11px; border:1px solid #cfcfcf; border-radius:7px; background:#fff; }
+.todo-list .drop-placeholder { margin:0 0 9px; border:1px dashed #777; border-radius:7px; background:#f3f3f3; }
+.dragging { border-color:#aaa!important; border-radius:7px; box-shadow:0 12px 30px rgba(0,0,0,.16); }
+.drag-handle span { width:12px; height:1px; background:#aaa; }
+.drag-handle:hover span,.drag-handle:focus-visible span { background:#111; }
+.check { width:19px; height:19px; flex-basis:19px; border:1px solid #888; border-radius:3px; font-size:11px; }
+.completed .check { border-color:#111; background:#111; }
+.todo-content { padding:10px 0; }
+.todo-title { font-size:13px; }
+.todo-image-frame { width:auto; max-width:230px; border:1px solid #ddd; border-radius:6px; background:#f3f3f3; }
+.todo-image { width:auto; max-width:230px; height:auto; max-height:230px; object-fit:contain; }
+.delete { border-radius:5px; color:#777; }
+.delete:hover,.todo-list li:hover .delete,.delete:focus-visible { background:#eee; color:#111; }
+.empty-state>span { width:36px; height:36px; border:1px solid #bbb; border-radius:6px; background:#fff; color:#111; }
+.empty-state h3 { font-family:Inter,Arial,sans-serif; font-size:20px; font-weight:700; }
+.inline-todo-input { border-color:#111; border-radius:5px; box-shadow:0 0 0 2px rgba(0,0,0,.08); }
+.dialog-actions .primary { border-color:#111; background:#111; }
+.toast { background:#111; }
+
+@media (max-width:760px) {
+  body { background:#fff; }
+  .app-card { grid-template-columns:1fr; border-radius:0; }
+  .todo-panel { padding:28px 20px 22px; }
+  h2 { font-size:32px; }
+  .todo-image-frame,.todo-image { max-width:230px; max-height:230px; }
+}
