@@ -165,18 +165,121 @@ function renderTodos() {
     check.textContent = todo.is_completed ? "✓" : "";
     check.setAttribute("aria-label", `${todo.is_completed ? "Mark active" : "Mark complete"}: ${todo.title}`);
     check.addEventListener("click", () => toggleTodo(todo));
-    const title = document.createElement("span");
-    title.textContent = todo.title;
+    const content = document.createElement("div");
+    content.className = "todo-content";
+    renderTodoContent(content, todo);
+    enableInlineEditing(content, todo);
     const remove = document.createElement("button");
     remove.className = "delete";
     remove.type = "button";
     remove.textContent = "×";
     remove.setAttribute("aria-label", `Delete: ${todo.title}`);
     remove.addEventListener("click", () => openTodoDeleteDialog(todo));
-    item.append(grip, check, title, remove);
+    item.append(grip, check, content, remove);
     elements.todoList.append(item);
   });
   elements.emptyState.hidden = list.todos.length !== 0;
+}
+
+function renderTodoContent(content, todo) {
+  content.replaceChildren();
+  const urlMatch = todo.title.match(/https?:\/\/[^\s]+/i);
+  const text = urlMatch ? todo.title.replace(urlMatch[0], "").trim() : todo.title;
+
+  if (text) {
+    const label = document.createElement("span");
+    label.className = "todo-title";
+    label.textContent = text;
+    content.append(label);
+  }
+
+  if (urlMatch) {
+    const imageFrame = document.createElement("div");
+    imageFrame.className = "todo-image-frame";
+    const image = document.createElement("img");
+    image.className = "todo-image";
+    image.src = urlMatch[0];
+    image.alt = text || "Image attached to task";
+    image.loading = "lazy";
+    image.addEventListener("error", () => {
+      imageFrame.remove();
+      if (!text) {
+        const fallback = document.createElement("span");
+        fallback.className = "todo-title image-error";
+        fallback.textContent = todo.title;
+        content.append(fallback);
+      }
+    });
+    imageFrame.append(image);
+    content.append(imageFrame);
+  }
+}
+
+function enableInlineEditing(content, todo) {
+  let lastTouch = 0;
+  content.title = "Double-click to edit";
+  content.addEventListener("dblclick", (event) => {
+    event.preventDefault();
+    beginInlineEdit(content, todo);
+  });
+  content.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch") return;
+    const now = Date.now();
+    if (now - lastTouch < 350) {
+      event.preventDefault();
+      lastTouch = 0;
+      beginInlineEdit(content, todo);
+    } else {
+      lastTouch = now;
+    }
+  });
+}
+
+function beginInlineEdit(content, todo) {
+  if (content.querySelector("input")) return;
+  const input = document.createElement("input");
+  input.className = "inline-todo-input";
+  input.value = todo.title;
+  input.setAttribute("aria-label", "Edit task");
+  content.replaceChildren(input);
+  input.focus();
+  input.select();
+  let cancelled = false;
+  let saving = false;
+
+  async function save() {
+    if (cancelled || saving) return;
+    const title = input.value.trim();
+    if (!title || title === todo.title) {
+      render();
+      return;
+    }
+    saving = true;
+    const saved = await run(async () => {
+      await api(`todo_items?id=eq.${todo.id}`, { method:"PATCH", body:{ title } });
+      todo.title = title;
+      render();
+      showToast("Task updated");
+      return true;
+    });
+    if (!saved) {
+      saving = false;
+      render();
+    }
+  }
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      input.blur();
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelled = true;
+      render();
+    }
+  });
+  input.addEventListener("blur", save, { once:true });
 }
 
 function render() {
