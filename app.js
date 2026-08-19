@@ -412,8 +412,10 @@ elements.addForm.addEventListener("submit", async (event) => {
   const list = selectedList();
   if (!title || !list) return;
   await run(async () => {
-    const rows = await api("todo_items?select=*", { method:"POST", prefer:"return=representation", body:{ list_id:list.id, title, position:list.todos.length } });
-    list.todos.push(rows[0]);
+    const firstPosition = Number(list.todos[0]?.position);
+    const position = Number.isFinite(firstPosition) ? firstPosition - 1 : 0;
+    const rows = await api("todo_items?select=*", { method:"POST", prefer:"return=representation", body:{ list_id:list.id, title, position } });
+    list.todos.unshift(rows[0]);
     elements.todoInput.value = "";
     render();
   });
